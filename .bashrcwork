@@ -389,3 +389,8 @@ export PATH="$PATH:."
 # >>> Codex installer >>>
 export PATH="/home/olivier/.local/bin:$PATH"
 # <<< Codex installer <<<
+
+# Route Codex web links without changing the browser for the rest of the shell.
+codex() {
+    BROWSER="$HOME/Documents/dotfiles/codex-browser" command codex "$@"
+}

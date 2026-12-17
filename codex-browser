@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( $# != 1 )); then
+    echo 'Usage: codex-browser URL' >&2
+    exit 2
+fi
+
+url=$1
+prefix='https://phpstorm.invalid/#'
+# Avoid passing this dispatcher on to xdg-open or PhpStorm.
+unset BROWSER
+
+case "$url" in
+    "$prefix"file=*)
+        query=${url#"$prefix"}
+        exec "$HOME/.local/bin/open-phpstorm-link" "phpstorm://open?$query"
+        ;;
+    https://phpstorm.invalid/*|http://phpstorm.invalid/*)
+        echo 'Invalid PhpStorm link' >&2
+        exit 1
+        ;;
+    http://*|https://*)
+        exec xdg-open "$url"
+        ;;
+    *)
+        echo 'Expected an HTTP or HTTPS link' >&2
+        exit 1
+        ;;
+esac
